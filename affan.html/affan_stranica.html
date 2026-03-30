@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Robotika u Astronomiji – Svemirski Portal</title>
+
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+/* --- Globalno --- */
+* { margin:0; padding:0; box-sizing:border-box; }
+body {
+    font-family: 'Roboto', sans-serif;
+    background: radial-gradient(circle at center, #000010, #0b0c2a);
+    color: #fff;
+    scroll-behavior: smooth;
+    overflow-x: hidden;
+}
+
+/* --- Zvjezdana pozadina --- */
+body::before {
+    content:'';
+    position: fixed;
+    top:0; left:0; width:100%; height:100%;
+    background: url('https://images.unsplash.com/photo-1532298229144-0ec0c57515c7') repeat;
+    background-size: cover;
+    opacity:0.05;
+    z-index:-1;
+}
+
+/* --- Navigacija --- */
+nav {
+    position: sticky;
+    top:0;
+    background: rgba(0,0,20,0.95);
+    padding: 15px 0;
+    text-align: center;
+    z-index: 1000;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.7);
+}
+nav a {
+    color: #66ccff;
+    margin: 0 15px;
+    font-weight: bold;
+    font-family: 'Orbitron', sans-serif;
+    transition: 0.3s;
+}
+nav a:hover { color:#ffcc00; transform: scale(1.1); }
+
+/* --- Header --- */
+header {
+    text-align: center;
+    padding: 120px 20px;
+    background: url('https://images.unsplash.com/photo-1470337458703-46ad1756a187') center/cover no-repeat;
+    position: relative;
+}
+header::after {
+    content:'';
+    position:absolute;
+    top:0; left:0; width:100%; height:100%;
+    background: rgba(0,0,30,0.7);
+}
+header h1 {
+    font-family:'Orbitron', sans-serif;
+    font-size:4em;
+    color:#66ccff;
+    text-shadow:0 0 20px #66ccff;
+    position: relative;
+    z-index:1;
+}
+header p {
+    font-size:1.8em;
+    color:#fff;
+    position: relative;
+    z-index:1;
+}
+
+/* --- Sekcije --- */
+section {
+    padding: 60px 20px;
+    max-width: 1200px;
+    margin:auto;
+}
+h2 {
+    color:#ffcc00;
+    font-size:2.5em;
+    margin-bottom:30px;
+    text-align:center;
+    text-shadow:0 0 10px #ffcc00;
+}
+
+/* --- Kartice --- */
+.card {
+    background: rgba(20,20,60,0.95);
+    padding:25px;
+    margin:25px 0;
+    border-radius:15px;
+    transition:0.5s;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.7);
+    opacity:0;
+    transform: translateY(50px);
+    animation: fadeInUp 1s forwards;
+}
+@keyframes fadeInUp {
+    to { opacity:1; transform: translateY(0); }
+}
+.card img {
+    width:100%;
+    border-radius:15px;
+    margin-top:15px;
+    object-fit:cover;
+    transition: transform 0.5s;
+}
+.card img:hover { transform: scale(1.05); }
+
+/* --- Dugmad --- */
+button {
+    padding:12px 25px;
+    margin:10px 10px 10px 0;
+    background:#66ccff;
+    border:none;
+    border-radius:10px;
+    cursor:pointer;
+    font-weight:bold;
+    transition:0.3s;
+}
+button:hover { background:#ffcc00; color:#000; transform:scale(1.1); }
+
+/* --- Footer --- */
+footer {
+    text-align:center;
+    padding:40px 20px;
+    background: rgba(0,0,20,0.95);
+    font-size:1em;
+    color:#888;
+}
+
+/* --- Kviz --- */
+#rezultat {
+    margin-top:15px;
+    font-size:1.3em;
+    font-weight:bold;
+}
+#kviz button { font-family:'Orbitron', sans-serif; }
+
+/* --- Responsive --- */
+@media (max-width:768px) {
+    header h1 { font-size:2.5em; }
+    header p { font-size:1.2em; }
+    nav a { margin:0 8px; }
+}
+</style>
+</head>
+<body>
+
+<!-- --- Navigacija --- -->
+<nav>
+    <a href="#pocetak">Početak</a>
+    <a href="#info">Informacije</a>
+    <a href="#misije">Misije</a>
+    <a href="#tehnologija">Tehnologija</a>
+    <a href="#kviz">Kviz</a>
+</nav>
+
+<!-- --- Header --- -->
+<header id="pocetak">
+    <h1>🤖 Robotika u Astronomiji</h1>
+    <p>Od rovera do svemirskih sondi – istražujemo svemir robotima</p>
+</header>
+
+<!-- --- Informacije --- -->
+<section id="info">
+    <h2>Šta je robotika u astronomiji?</h2>
+    <p>
+        Robotika u astronomiji je multidisciplinarna nauka koja kombinuje inženjering, AI, senzore i svemirske tehnologije.
+        Roboti istražuju planete, mjesec, komete, asteroide i duboki svemir, pružajući informacije koje ljudima nisu dostupne.
+    </p>
+
+    <div class="card" style="animation-delay:0.2s">
+        <h3>Ključni pojmovi</h3>
+        <ul>
+            <li><b>Rover:</b> Robot koji se kreće po površini planeta ili mjeseca.</li>
+            <li><b>Sonda:</b> Bežični robot koji putuje kroz svemir prikupljajući podatke.</li>
+            <li><b>Telemetrija:</b> Prijenos podataka s robota na Zemlju.</li>
+            <li><b>AI (Umjetna inteligencija):</b> Omogućava robotima da analiziraju podatke i donose odluke.</li>
+            <li><b>Senzori:</b> Instrumenti koji mjere temperaturu, pritisak, hemijski sastav itd.</li>
+            <li><b>Orbita:</b> Putanja robota ili teleskopa oko planeta ili Sunca.</li>
+            <li><b>Autonomija:</b> Sposobnost robota da radi bez direktne kontrole čovjeka.</li>
+        </ul>
+    </div>
+</section>
+
+<!-- --- Misije --- -->
+<section id="misije">
+    <h2>Poznate robotske misije</h2>
+
+    <div class="card" style="animation-delay:0.4s">
+        <h3>Mars Roveri – Spirit i Opportunity</h3>
+        <p>Roveri istražuju površinu Marsa, traže tragove vode i života, radeći godinama bez prestanka.</p>
+        <img src="https://images.unsplash.com/photo-1581091870622-1e7b1c2b3c4b" alt="Mars Rover">
+    </div>
+
+    <div class="card" style="animation-delay:0.6s">
+        <h3>Curiosity Rover</h3>
+        <p>Trenutno istražuje Mars, analizira kamenje i atmosferu.</p>
+        <img src="https://images.unsplash.com/photo-1573503745824-8a2dcfbe0b3e" alt="Curiosity Rover">
+    </div>
+
+    <div class="card" style="animation-delay:0.8s">
+        <h3>Hubble Svemirski Teleskop</h3>
+        <p>Omogućava detaljno posmatranje udaljenih galaksija, supernova i planeta izvan našeg sistema.</p>
+        <img src="https://images.unsplash.com/photo-1446776811953-b23d57bd21aa" alt="Hubble Teleskop">
+    </div>
+
+    <div class="card" style="animation-delay:1s">
+        <h3>Voyager 1 & 2</h3>
+        <p>Putuje kroz međuzvjezdani prostor i šalje podatke o planetama i svemiru od 1977. godine.</p>
+        <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa" alt="Voyager Sonda">
+    </div>
+
+    <div class="card" style="animation-delay:1.2s">
+        <h3>James Webb Teleskop</h3>
+        <p>Omogućava promatranje prvih galaksija i atmosfere egzoplaneta u detaljima.</p>
+        <img src="https://images.unsplash.com/photo-1601049931571-d2d49d118af1" alt="James Webb">
+    </div>
+</section>
+
+<!-- --- Tehnologija --- -->
+<section id="tehnologija">
+    <h2>Tehnologije robota</h2>
+
+    <div class="card" style="animation-delay:1.4s">
+        <h3>Umjetna inteligencija</h3>
+        <p>AI pomaže robotima da donose odluke samostalno, analiziraju prepreke i prilagođavaju misije.</p>
+        <img src="https://images.unsplash.com/photo-1558455503-4e12b8a1661b" alt="Umjetna inteligencija">
+    </div>
+
+    <div class="card" style="animation-delay:1.6s">
+        <h3>Senzori i instrumenti</h3>
+        <p>Senzori mjere temperaturu, tlak, kemijski sastav tla i atmosferu drugih planeta.</p>
+        <img src="https://images.unsplash.com/photo-1605902711622-cfb43c4433c0" alt="Senzori">
+    </div>
+
+    <div class="card" style="animation-delay:1.8s">
+        <h3>Autonomni sistemi</h3>
+        <p>Omogućavaju robotima da obavljaju zadatke bez stalne kontrole čovjeka.</p>
+        <img src="https://images.unsplash.com/photo-1593642532973-d31b6557fa68" alt="Autonomni robot">
+    </div>
+</section>
+
+<!-- --- Kviz --- -->
+<section id="kviz">
+    <h2>Interaktivni kviz</h2>
+    <p>Odaberi tačan odgovor za svako pitanje:</p>
+
+    <div class="card" style="animation-delay:2s">
+        <p>1. Koji robot istražuje Mars?</p>
+        <button onclick="checkAnswer('a', this, 1)">Rover</button>
+        <button onclick="checkAnswer('b', this, 1)">Satelit</button>
+        <button onclick="checkAnswer('c', this, 1)">Teleskop</button>
+    </div>
+
+    <div class="card" style="animation-delay:2.2s">
+        <p>2. Koja sonda putuje kroz međuzvjezdani prostor?</p>
+        <button onclick="checkAnswer('a', this, 2)">Hubble</button>
+        <button onclick="checkAnswer('b', this, 2)">Voyager</button>
+        <button onclick="checkAnswer('c', this, 2)">Curiosity</button>
+    </div>
+
+    <div class="card" style="animation-delay:2.4s">
+        <p>3. Koji teleskop posmatra prve galaksije i egzoplanete?</p>
+        <button onclick="checkAnswer('a', this, 3)">James Webb</button>
+        <button onclick="checkAnswer('b', this, 3)">Hubble</button>
+        <button onclick="checkAnswer('c', this, 3)">Voyager</button>
+    </div>
+
+    <div class="card" style="animation-delay:2.6s">
+        <p>4. Šta omogućava AI robotima?</p>
+        <button onclick="checkAnswer('a', this, 4)">Samostalno donošenje odluka</button>
+        <button onclick="checkAnswer('b', this, 4)">Slanje fotografija</button>
+        <button onclick="checkAnswer('c', this, 4)">Kretanje po Zemlji</button>
+    </div>
+
+    <div class="card" style="animation-delay:2.8s">
+        <p>5. Koja tehnologija pomaže u mjerenju temperature i kemijskog sastava tla?</p>
+        <button onclick="checkAnswer('a', this, 5)">Senzori</button>
+        <button onclick="checkAnswer('b', this, 5)">Rover</button>
+        <button onclick="checkAnswer('c', this, 5)">Teleskop</button>
+    </div>
+
+    <p id="rezultat"></p>
+    <button onclick="resetQuiz()">Pokušaj ponovo</button>
+</section>
+
+<!-- --- Footer --- -->
+<footer>
+    <p>&copy; 2026 Robotika i Astronomija – Edukativni Svemirski Portal</p>
+</footer>
+
+<script>
+// --- Kviz funkcije ---
+const correctAnswers = {1:'a', 2:'b', 3:'a', 4:'a', 5:'a'};
+function checkAnswer(answer, btn, qid){
+    const buttons = btn.parentElement.querySelectorAll('button');
+    buttons.forEach(b => b.disabled=true);
+    if(answer===correctAnswers[qid]){
+        btn.style.background="#00ff00"; btn.style.color="#000";
+        document.getElementById('rezultat').innerText="Tačno! 🚀";
+    } else {
+        btn.style.background="#ff0000"; document.getElementById('rezultat').innerText="Netačno, pokušaj ponovo.";
+    }
+}
+function resetQuiz(){
+    document.querySelectorAll('#kviz button').forEach(b=>{
+        b.disabled=false; b.style.background="#66ccff"; b.style.color="#fff";
+    });
+    document.getElementById('rezultat').innerText="";
+}
+</script>
+
+</body>
+</html>

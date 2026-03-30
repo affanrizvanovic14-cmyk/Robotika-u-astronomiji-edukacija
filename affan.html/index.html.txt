@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Robotika u astronomiji</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(to bottom, #050522, #0b0c2a);
+            color: white;
+        }
+
+        header {
+            text-align: center;
+            padding: 60px 20px;
+            background: radial-gradient(circle, #1a1c4a, #050522);
+            animation: fadeIn 2s ease-in;
+        }
+
+        h1 {
+            font-size: 3em;
+            color: #66ccff;
+        }
+
+        section {
+            padding: 40px 20px;
+            max-width: 1000px;
+            margin: auto;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: #1f215a;
+            border-radius: 15px;
+            overflow: hidden;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.5);
+        }
+
+        .card img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+        }
+
+        .card-content {
+            padding: 15px;
+        }
+
+        button {
+            background: #66ccff;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+
+        button:hover {
+            background: #4da6cc;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            background: #1a1c4a;
+        }
+
+        @keyframes fadeIn {
+            from {opacity: 0;}
+            to {opacity: 1;}
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>🚀 Robotika u astronomiji</h1>
+    <p>Istraživanje svemira uz pomoć naprednih tehnologija</p>
+</header>
+
+<section>
+    <h2>Šta je robotika u astronomiji?</h2>
+    <p>
+        Robotika omogućava istraživanje svemira bez direktnog prisustva ljudi.
+        Roboti mogu raditi u ekstremnim uslovima i prikupljati podatke sa udaljenih planeta.
+    </p>
+</section>
+
+<section>
+    <h2>Primjeri misija</h2>
+
+    <div class="grid">
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1581091870622-1e7b1c2b3c4b" alt="Mars rover">
+            <div class="card-content">
+                <h3>Mars roveri</h3>
+                <p>Istražuju površinu Marsa i traže znakove života.</p>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1446776811953-b23d57bd21aa" alt="Telescope">
+            <div class="card-content">
+                <h3>Svemirski teleskopi</h3>
+                <p>Posmatraju udaljene galaksije i zvijezde.</p>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa" alt="Space probe">
+            <div class="card-content">
+                <h3>Robotske sonde</h3>
+                <p>Istražuju planete i međuzvjezdani prostor.</p>
+            </div>
+        </div>
+
+    </div>
+
+    <button onclick="showFact()">Prikaži zanimljivost</button>
+    <p id="fact"></p>
+
+</section>
+
+<footer>
+    <p>&copy; 2026 Robotika i astronomija</p>
+</footer>
+
+<script>
+    function showFact() {
+        const facts = [
+            "Voyager 1 je najudaljeniji objekt koji je napravio čovjek.",
+            "Mars roveri mogu samostalno donositi odluke pomoću AI.",
+            "Hubble teleskop je lansiran 1990. godine.",
+            "Roboti mogu raditi godinama bez ljudske pomoći."
+        ];
+
+        const random = facts[Math.floor(Math.random() * facts.length)];
+        document.getElementById("fact").innerText = random;
+    }
+</script>
+
+</body>
+</html>
